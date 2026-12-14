@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+spark-warehouse/
+metastore_db/
+derby.log
+# downloads, built tables and format copies: rebuild with scripts/run_all.sh
+data/raw/
+data/out/
+# output of the optional Marketplace reader stays local
+data/tomtom/

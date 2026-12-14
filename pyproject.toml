@@ -1,0 +1,18 @@
+[project]
+name = "road-network-geoparquet"
+version = "0.1.0"
+description = "Road network and traffic data as GeoParquet in Python: convert and benchmark against GeoJSON, shapefile and CSV."
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+[tool.ruff]
+line-length = 160
+indent-width = 2
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common"]

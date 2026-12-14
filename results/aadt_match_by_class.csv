@@ -1,0 +1,11 @@
+highway,share_with_aadt
+motorway,0.914
+motorway_link,0.848
+primary,0.897
+primary_link,0.733
+secondary,0.912
+secondary_link,0.73
+tertiary,0.766
+tertiary_link,0.576
+trunk,0.974
+trunk_link,0.699

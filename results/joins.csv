@@ -1,0 +1,5 @@
+method,points,seconds,points_matched,note,same_segment_as_geopandas,points_only_here_or_only_in_geopandas
+geopandas,24886,0.38,18743,"sjoin_nearest, EPSG:3310",1.0,0
+duckdb_sql,24886,0.13,18743,ST_DWithin join + QUALIFY,1.0,0
+duckdb_h3,24886,0.4,18743,"H3 res 10, ring 1; cell prep for 274,506 segment cells took 2.33 s (not included)",1.0,0
+sedona_sql,24886,1.45,18743,"ST_DWithin join + row_number, session already running",1.0,0

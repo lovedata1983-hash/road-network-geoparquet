@@ -1,0 +1,7 @@
+format,rows,size_mb,write_s,load_s,ids_exact,hourly_exact,names_kept,crs_kept,error
+geoparquet,128282,23.4,0.78,0.25,True,True,1.0,True,
+geojson,128282,196.8,4.68,7.14,True,True,1.0,True,
+shapefile (hourly columns),128282,,,,,,,,FieldError: Error adding field 'volume_hour_of_week_100' to layer
+"shapefile (hourly columns, short names)",128282,322.0,7.75,4.85,False,True,0.986,True,
+shapefile (hourly as text),128282,150.2,1.89,1.01,False,False,0.737,True,
+csv (WKT geometry),128282,127.7,5.2,0.64,True,True,1.0,False,

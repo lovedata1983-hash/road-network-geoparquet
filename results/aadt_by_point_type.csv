@@ -1,0 +1,7 @@
+kind,points,median_aadt
+cafe,1213,20714.0
+fast_food,2397,23950.0
+fuel,614,24728.0
+restaurant,3875,22143.0
+shop:convenience,631,21600.0
+shop:supermarket,176,23007.0

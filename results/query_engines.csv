@@ -1,0 +1,14 @@
+engine,step,seconds,result,note
+pandas,read all columns,0.12,,
+pandas,read + question,0.074,"am8=230,933,182 vmt=274,694,663",
+GeoPandas,read to GeoDataFrame,0.164,,
+GeoPandas,read + question (length from geometry),0.343,"am8=230,933,182 vmt=274,694,637",
+DuckDB,read all columns to DataFrame,0.372,,
+DuckDB,question in SQL (length from geometry),0.078,"am8=230,933,182 vmt=274,694,637",
+DuckDB,geometry column type,0.0,GEOMETRY('EPSG:4326'),
+Hugging Face datasets,load_dataset (cold cache),0.569,128282,
+Hugging Face datasets,to_pandas,0.074,,geometry feature: Value('binary')
+Spark + Sedona,start session (jars cached),7.73,,
+Spark + Sedona,read geoparquet + count,0.152,128282,
+Spark + Sedona,question in Spark SQL (length on spheroid),0.554,"am8=230,933,182 vmt=274,698,181",
+Spark + Sedona,geometry column type,0.0,GeometryType,
