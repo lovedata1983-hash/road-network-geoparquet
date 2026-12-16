@@ -23,6 +23,14 @@ Measured on December 13, 2026, on an Apple M2 Pro with 16 GB RAM (macOS 15.6.1, 
 
 Source: `results/format_benchmark.csv`, with the warnings in `results/format_notes.md`.
 
+## Who is this for?
+
+Data engineers and data scientists who store, share or test road network data. Use it to:
+
+- Load a real road network with traffic volumes in one line
+- Choose a file format that keeps segment IDs and hourly columns intact
+- Pick a table layout for hourly values in a lakehouse
+
 ## Is there sample road network data in Parquet?
 
 `data/sample/la_county_roads_aadt_sample.parquet` (13.5 MB, EPSG:4326, zstd) has one row per road segment:
@@ -189,3 +197,11 @@ Code: Apache License 2.0 (`LICENSE`). Data keeps its own license (`DATA_LICENSE.
 - Road geometry, names, OSM ids and points: (c) OpenStreetMap contributors, Open Database License 1.0. The sample file is an ODbL derived database.
 - AADT: FHWA Highway Performance Monitoring System, 2024 California submission by Caltrans, public domain.
 - Hour-of-week profile: Seattle Department of Transportation traffic count studies, public domain.
+
+## Documentation and related resources
+
+- [GeoParquet specification](https://geoparquet.org/)
+- [HPMS, federal road volumes and how they are collected](https://www.fhwa.dot.gov/policyinformation/hpms.cfm)
+- [DuckDB documentation](https://duckdb.org/docs/stable/)
+- [TomTom example notebooks for traffic and map data](https://github.com/tomtom-international/tomtom-data-examples)
+- [awesome-traffic-data: where to get traffic, crash and flow data](https://github.com/lovedata1983-hash/awesome-traffic-data)
