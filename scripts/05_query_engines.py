@@ -31,7 +31,8 @@ def add(engine, step, seconds, result=None, note=''):
 
 
 def summary(df):
-  # check values every engine should agree on: weekday 8 am vehicles and daily vehicle-miles, all classes
+  # check values every engine should agree on: sums of weekday 8 am volumes and of AADT x miles, all classes.
+  # Not county totals: aadt holds both directions, so divided roads (two one-way lines) count twice
   return f"am8={int(df['am8'].sum()):,} vmt={df['vmt'].sum():,.0f}"
 
 

@@ -33,12 +33,25 @@ Source: `results/format_benchmark.csv`, with the warnings in `results/format_not
 | `osm_way_id`, `from_node`, `to_node` | OpenStreetMap ids |
 | `highway`, `name`, `ref`, `oneway`, `lanes`, `maxspeed` | OSM tags |
 | `length_m`, `h3_r9` | length in meters and the H3 resolution 9 cell of the midpoint |
-| `aadt` | annual average daily traffic, both directions, from HPMS 2024: estimates that the state department of transportation (DOT) reports to HPMS (Caltrans for California) |
+| `aadt` | annual average daily traffic, both directions together, also on rows with `oneway` = true (see [Adding up traffic](#adding-up-traffic-halve-the-divided-roads)). From HPMS 2024: estimates that the state department of transportation (DOT) reports to HPMS (Caltrans for California) |
 | `hpms_route_id`, `hpms_f_system`, `hpms_dist_m` | the HPMS section that was matched and its distance from the segment midpoint |
 | `weekday_volume_by_hour` | 24 integers: vehicles per hour on an average weekday |
 | `geometry` | LineString |
 
 Roads are OSM `motorway`, `trunk`, `primary`, `secondary` and `tertiary`, plus their links. Each way is split where it meets another road. Each segment then takes the AADT of the nearest HPMS section, matched by road class. Motorways only match HPMS freeways within 30 m (about 100 feet), because HPMS draws a divided freeway as one line between the two carriageways. Main roads only match HPMS functional classes 3 to 7 within 15 m (about 50 feet), so a street under a freeway does not take the freeway's AADT. Share of segments with AADT: motorway 91.4%, trunk 97.4%, primary 89.7%, secondary 91.2%, tertiary 76.6% (all classes in `results/aadt_match_by_class.csv`).
+
+### Adding up traffic: halve the divided roads
+
+HPMS gives one volume for both directions. OpenStreetMap draws a divided road as two one-way lines and each line carries that full volume here. That is fine for looking up the traffic on a road, but a sum over segments counts those vehicles twice. Summed as is, the table gives 274.7 million vehicle-miles a day. Halving the one-way rows gives 167.9 million:
+
+```python
+direction_aadt = roads['aadt'].astype('float').where(~roads['oneway'].astype(bool), roads['aadt'] / 2)
+vehicle_miles = (direction_aadt * roads['length_m'] / 1609.344).sum()
+```
+
+Caltrans publishes 193.3 million for the county in 2024, local streets included ([California Public Road Data 2024](https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/hpms/hpms-2024-prd-a11y.pdf), Table 6). The halved sum is rough. It also halves real one-way streets, and segments without AADT or on smaller streets are not in it. The 2024 HPMS file also repeats one value, 142,966, on I-405, I-605 and most of I-710 in the county, where Caltrans counts are higher. Check those freeways against Caltrans before you use them. The hourly columns come from `aadt`, so the same applies to them.
+
+### How the hourly values are made
 
 The hourly values are AADT multiplied by an hour-of-week share, for the 168 hours from Monday 00:00 to Sunday 23:00 local time. The share comes from Seattle DOT's public hourly count studies (446,135 non-holiday study days), because Los Angeles publishes no open hourly count table. The values have a realistic shape and size for testing a pipeline. They are not measured Los Angeles hourly counts. The sample leaves out the 168-value column to stay small. You can rebuild it from `aadt` and `results/hour_of_week_profile.csv`, to within 2 vehicles per hour:
 
@@ -92,9 +105,9 @@ Source: `results/storage_layouts.csv`.
 - **List** is the smallest file and keeps one row per segment. It suits exchanging a single file (like the sample here), but every query that needs one hour has to read the whole list.
 - **Wide** is fastest for a query on one fixed hour. It doubles the size and 168 column names are hard to work with in most tools.
 
-All five readers we tried read the GeoParquet file as is. The check values (weekday 8 am vehicles and daily vehicle-miles over all segments) agree across engines. The small vehicle-mile differences come from measuring length on the spheroid in Sedona and in California Albers elsewhere.
+All five readers we tried read the GeoParquet file as is. The check values (the sum of weekday 8 am volumes and the sum of AADT times miles over all segments) agree across engines. They test the engines. They are not traffic totals for the county, because divided roads count twice (see [Adding up traffic](#adding-up-traffic-halve-the-divided-roads)). The small differences in AADT times miles come from measuring length on the spheroid in Sedona and in California Albers elsewhere.
 
-| Engine | Step | Time | 8 am vehicles | Vehicle-miles per day |
+| Engine | Step | Time | Sum of 8 am volumes | Sum of AADT times miles |
 |:--|:--|--:|--:|--:|
 | pandas | read all columns | 0.120 s | | |
 | pandas | read and answer | 0.074 s | 230,933,182 | 274,694,663 |
