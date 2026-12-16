@@ -51,6 +51,8 @@ vehicle_miles = (direction_aadt * roads['length_m'] / 1609.344).sum()
 
 Caltrans publishes 193.3 million for the county in 2024, local streets included ([California Public Road Data 2024](https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/hpms/hpms-2024-prd-a11y.pdf), Table 6). The halved sum is rough. It also halves real one-way streets, and segments without AADT or on smaller streets are not in it. The 2024 HPMS file also repeats one value, 142,966, on I-405, I-605 and most of I-710 in the county, where Caltrans counts are higher. Check those freeways against Caltrans before you use them. The hourly columns come from `aadt`, so the same applies to them.
 
+For a full example of the steps from AADT to vehicle-miles per segment, hour and area, see [Traffic exposure per road segment in pandas](https://dev.to/lovedata83/traffic-exposure-per-road-segment-in-pandas-hfc). More sources for traffic counts and speeds are in [awesome-traffic-data](https://github.com/lovedata1983-hash/awesome-traffic-data).
+
 ### How the hourly values are made
 
 The hourly values are AADT multiplied by an hour-of-week share, for the 168 hours from Monday 00:00 to Sunday 23:00 local time. The share comes from Seattle DOT's public hourly count studies (446,135 non-holiday study days), because Los Angeles publishes no open hourly count table. The values have a realistic shape and size for testing a pipeline. They are not measured Los Angeles hourly counts. The sample leaves out the 168-value column to stay small. You can rebuild it from `aadt` and `results/hour_of_week_profile.csv`, to within 2 vehicles per hour:
