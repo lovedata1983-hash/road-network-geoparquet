@@ -205,3 +205,5 @@ Code: Apache License 2.0 (`LICENSE`). Data keeps its own license (`DATA_LICENSE.
 - [DuckDB documentation](https://duckdb.org/docs/stable/)
 - [TomTom example notebooks for traffic and map data](https://github.com/tomtom-international/tomtom-data-examples)
 - [awesome-traffic-data: where to get traffic, crash and flow data](https://github.com/lovedata1983-hash/awesome-traffic-data)
+- [aadt-traffic-counts-to-roads: attach public traffic counts to road segments](https://github.com/lovedata1983-hash/aadt-traffic-counts-to-roads)
+- [dbt-road-traffic: road traffic data as tested dbt models](https://github.com/lovedata1983-hash/dbt-road-traffic)
